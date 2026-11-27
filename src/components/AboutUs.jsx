@@ -3,7 +3,7 @@ import { Droplet, Heart, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const AboutUs = () => {
   return (
-    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-white to-ocean-50/40 border-t border-ocean-100">
+    <section id="about" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gradient-to-b from-white to-ocean-50/40 border-t border-ocean-100">
       <div className="max-w-4xl mx-auto text-center space-y-8">
         
         {/* Top Tag */}

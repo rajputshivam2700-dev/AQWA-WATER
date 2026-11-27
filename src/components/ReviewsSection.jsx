@@ -4,9 +4,9 @@ import { REVIEWS } from '../data/reviews';
 
 export const ReviewsSection = () => {
   return (
-    <section id="reviews" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-slate-100">
+    <section id="reviews" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-slate-100">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bisleri-50 border border-bisleri-200 text-bisleri-700 text-xs font-semibold tracking-wider uppercase">
           <MessageCircleHeart className="w-3.5 h-3.5 text-bisleri-600" />
           <span>Customer Testimonials</span>

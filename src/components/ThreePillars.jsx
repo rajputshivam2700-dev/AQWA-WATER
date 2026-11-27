@@ -18,7 +18,7 @@ export const ThreePillars = ({ onShopClick }) => {
       title: "₹10 & ₹20 Water Can Refill (10L & 20L)",
       subtitle: "Every 10L & 20L can undergoes automated 4-stage high-heat washing, ozone sanitization, and tamper-proof hologram sealing.",
       tag: "₹10 & ₹20 Refill",
-      image: null,
+      image: "https://images.unsplash.com/photo-1559839914-17aae19cec71?auto=format&fit=crop&w=800&q=80",
       cta: "Order Water Refill",
       action: onShopClick
     },
@@ -26,14 +26,14 @@ export const ThreePillars = ({ onShopClick }) => {
       title: "Book for Weddings & Parties From Home",
       subtitle: "Order daily doorstep delivery in 30-45 minutes or reserve pre-chilled insulated campers and bottle petis for your celebrations.",
       tag: "Wedding & Party Supply",
-      image: null,
+      image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80",
       cta: "Book For Events",
       action: () => setIsEventBookingOpen(true)
     }
   ];
 
   return (
-    <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
+    <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
 
       {/* 3 Pillar Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

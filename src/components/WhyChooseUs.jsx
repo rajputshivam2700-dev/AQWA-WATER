@@ -44,10 +44,10 @@ export const WhyChooseUs = () => {
   ];
 
   return (
-    <section id="why-us" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-ocean-100">
+    <section id="why-us" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-ocean-100">
       
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-50 border border-ocean-200 text-ocean-800 text-xs font-bold tracking-wider uppercase">
           <Sparkles className="w-3.5 h-3.5 text-ocean-600" />
           <span>Why People Trust Us</span>

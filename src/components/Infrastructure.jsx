@@ -24,10 +24,10 @@ export const Infrastructure = () => {
   ];
 
   return (
-    <section id="infrastructure" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-slate-100">
+    <section id="infrastructure" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-slate-100">
       
       {/* Title */}
-      <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+      <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
         <span className="text-xs font-extrabold text-bisleri-600 uppercase tracking-widest block">
           Scale & Operational Excellence
         </span>
