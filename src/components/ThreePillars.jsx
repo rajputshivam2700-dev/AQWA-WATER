@@ -10,7 +10,7 @@ export const ThreePillars = ({ onShopClick }) => {
       title: "Pani Ki Botal Ki Peti (500ml & 1L Boxes)",
       subtitle: "Full cartons (peti) of 24 bottles (500ml) and 12 bottles (1L) for wedding guest welcome drinks, dining buffets, and travel.",
       tag: "500ml & 1L Peti",
-      image: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=800&q=80",
       cta: "Explore Bottle Petis",
       action: onShopClick
     },

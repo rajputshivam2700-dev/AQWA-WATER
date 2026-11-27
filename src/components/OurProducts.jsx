@@ -66,55 +66,55 @@ export const OurProducts = () => {
               className="bg-white rounded-3xl border-2 border-ocean-100 hover:border-ocean-300 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
             >
               {/* Product Visual Area */}
-              <div className="relative aspect-[4/3] bg-gradient-to-b from-ocean-50 to-white overflow-hidden p-6 flex items-center justify-center">
+              <div className="relative h-60 sm:h-72 bg-gradient-to-b from-ocean-50/60 to-white overflow-hidden p-4 flex items-center justify-center">
                 <img 
                   src={product.primaryImage} 
                   alt={`${product.name} - ₹${product.price}`}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 rounded-2xl"
+                  className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500 rounded-xl"
                 />
 
                 {/* Badge */}
                 <div className="absolute top-4 left-4">
-                  <span className="px-3.5 py-1 rounded-full bg-navy-900 text-white font-extrabold text-xs tracking-wider uppercase shadow-md">
+                  <span className="px-3 py-1 rounded-full bg-navy-900 text-white font-extrabold text-xs tracking-wider uppercase shadow-md">
                     {product.badge}
                   </span>
                 </div>
 
                 {/* Prominent Price Pill */}
-                <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-full border border-ocean-200 shadow-md">
-                  <span className="text-2xl font-black text-ocean-700 font-serif">₹{product.price}</span>
+                <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1 rounded-full border border-ocean-200 shadow-md">
+                  <span className="text-xl font-black text-ocean-700 font-serif">₹{product.price}</span>
                   <span className="text-[11px] text-slate-500 ml-1 font-semibold">/ bottle</span>
                 </div>
               </div>
 
               {/* Product Details Area */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                 
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs uppercase font-extrabold tracking-widest text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full border border-ocean-100">
+                    <span className="text-xs uppercase font-extrabold tracking-widest text-ocean-600 bg-ocean-50 px-2.5 py-0.5 rounded-full border border-ocean-100">
                       {product.size}
                     </span>
                     <div className="flex items-center gap-1 text-xs text-amber-500">
-                      <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                       <span className="font-bold text-slate-800">{product.rating}</span>
-                      <span className="text-slate-400 text-[11px]">({product.reviewCount}+ ratings)</span>
+                      <span className="text-slate-400 text-[10px]">({product.reviewCount}+)</span>
                     </div>
                   </div>
 
-                  <h3 className="text-2xl font-black text-navy-900 font-serif leading-snug">
+                  <h3 className="text-xl font-black text-navy-900 font-serif leading-snug">
                     {product.name}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
                     {product.shortDesc}
                   </p>
 
                   {/* Bullet features */}
-                  <ul className="space-y-1.5 pt-2 text-xs text-slate-700">
+                  <ul className="space-y-1 pt-1 text-xs text-slate-700">
                     {product.features.map((feat, idx) => (
                       <li key={idx} className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
