@@ -55,8 +55,8 @@ export const OurProducts = () => {
         </p>
       </div>
 
-      {/* Two Premium Product Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+      {/* Two Premium Product Cards - Side-by-Side (Bottle on Left, Details on Right) */}
+      <div className="space-y-8 max-w-5xl mx-auto">
         {PRODUCTS.map((product) => {
           const qty = quantities[product.id] || 1;
           const calculatedTotal = product.price * qty;
@@ -64,14 +64,14 @@ export const OurProducts = () => {
           return (
             <div 
               key={product.id}
-              className="bg-white rounded-3xl border-2 border-ocean-100 hover:border-ocean-300 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              className="bg-white rounded-3xl border-2 border-ocean-100 hover:border-ocean-300 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-stretch overflow-hidden group"
             >
-              {/* Product Visual Area */}
-              <div className="relative h-60 sm:h-72 bg-gradient-to-b from-ocean-50/60 to-white overflow-hidden p-4 flex items-center justify-center">
+              {/* Left Side: Product Visual Area */}
+              <div className="sm:w-5/12 relative min-h-[240px] sm:min-h-[300px] bg-gradient-to-b from-ocean-50/70 via-white to-ocean-50/40 p-6 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-ocean-100">
                 <img 
                   src={product.primaryImage} 
                   alt={`${product.name} - ₹${product.price}`}
-                  className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500 rounded-xl"
+                  className="max-h-60 sm:max-h-72 w-auto object-contain object-center group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
                 />
 
                 {/* Badge */}
@@ -88,34 +88,34 @@ export const OurProducts = () => {
                 </div>
               </div>
 
-              {/* Product Details Area */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                
-                <div className="space-y-2">
+              {/* Right Side: Product Details Area */}
+              <div className="sm:w-7/12 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs uppercase font-extrabold tracking-widest text-ocean-600 bg-ocean-50 px-2.5 py-0.5 rounded-full border border-ocean-100">
+                    <span className="text-xs uppercase font-extrabold tracking-widest text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full border border-ocean-100">
                       {product.size}
                     </span>
                     <div className="flex items-center gap-1 text-xs text-amber-500">
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                       <span className="font-bold text-slate-800">{product.rating}</span>
-                      <span className="text-slate-400 text-[10px]">({product.reviewCount}+)</span>
+                      <span className="text-slate-400 text-[11px]">({product.reviewCount}+ ratings)</span>
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-black text-navy-900 font-serif leading-snug">
-                    {product.name}
-                  </h3>
-
-                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                    {product.shortDesc}
-                  </p>
+                  <div>
+                    <h3 className="text-2xl font-black text-navy-900 font-serif leading-snug">
+                      {product.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-1">
+                      {product.shortDesc}
+                    </p>
+                  </div>
 
                   {/* Bullet features */}
-                  <ul className="space-y-1 pt-1 text-xs text-slate-700">
+                  <ul className="space-y-1.5 pt-1 text-xs text-slate-700">
                     {product.features.map((feat, idx) => (
                       <li key={idx} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                        <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -124,7 +124,6 @@ export const OurProducts = () => {
 
                 {/* Dynamic Quantity Selector & Total Calculation */}
                 <div className="p-4 rounded-2xl bg-ocean-50/80 border border-ocean-100 space-y-3">
-                  
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold text-slate-700 block">Select Quantity:</span>
@@ -171,14 +170,13 @@ export const OurProducts = () => {
                       ₹{calculatedTotal.toLocaleString('en-IN')}
                     </span>
                   </div>
-
                 </div>
 
                 {/* Action Buttons: Add to Cart & Buy Now */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="grid grid-cols-2 gap-3 pt-1">
                   <button
                     onClick={() => addToCart(product, qty)}
-                    className="py-3.5 px-4 rounded-xl bg-white hover:bg-ocean-50 text-ocean-700 border-2 border-ocean-600 font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                    className="py-3 px-4 rounded-xl bg-white hover:bg-ocean-50 text-ocean-700 border-2 border-ocean-600 font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>Add to Cart</span>
@@ -186,13 +184,12 @@ export const OurProducts = () => {
 
                   <button
                     onClick={() => buyNow(product, qty)}
-                    className="py-3.5 px-4 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md shadow-ocean-600/25 cursor-pointer"
+                    className="py-3 px-4 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md shadow-ocean-600/25 cursor-pointer"
                   >
                     <Zap className="w-4 h-4 fill-white" />
                     <span>Buy Now</span>
                   </button>
                 </div>
-
               </div>
             </div>
           );

@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import { 
   X, 
   ShieldCheck, 
-  Smartphone, 
   Banknote, 
   Truck, 
-  Clock, 
   Lock, 
   ArrowRight 
 } from 'lucide-react';
@@ -25,15 +23,14 @@ export const CheckoutModal = () => {
 
   const [shippingInfo, setShippingInfo] = useState({
     fullName: 'Aditya Verma',
-    phone: '9876543210',
+    phone: '7974785754',
     address: 'Apartment 402, Green Valley Towers, Outer Ring Road',
     landmark: 'Near City Mall',
     city: 'Bengaluru',
-    pinCode: '560103',
-    deliverySlot: 'Immediate (Within 30-45 minutes)'
+    pinCode: '560103'
   });
 
-  const [paymentMethod, setPaymentMethod] = useState('cod'); // 'cod' | 'upi'
+  const [paymentMethod, setPaymentMethod] = useState('cod');
   const [isProcessing, setIsProcessing] = useState(false);
 
   if (!isCheckoutOpen || cart.length === 0) return null;
@@ -57,16 +54,14 @@ export const CheckoutModal = () => {
         orderId: generatedOrderId,
         items: [...cart],
         shippingInfo: { ...shippingInfo },
-        paymentMethod: paymentMethod === 'cod' ? 'CASH ON DELIVERY (COD)' : 'UPI ON DELIVERY (GPay / PhonePe / Paytm)',
+        paymentMethod: 'CASH ON DELIVERY (COD)',
         totalAmount,
         orderDate: new Date().toLocaleDateString('en-IN', {
           day: 'numeric',
           month: 'short',
           year: 'numeric'
         }),
-        estimatedDelivery: shippingInfo.deliverySlot.includes('Immediate') 
-          ? 'Within 30 to 45 Minutes' 
-          : `${shippingInfo.deliverySlot} (Today)`
+        estimatedDelivery: 'Same Day Express Doorstep Delivery'
       };
 
       setOrderSuccessData(orderData);
@@ -152,28 +147,15 @@ export const CheckoutModal = () => {
                 />
               </div>
 
-              <div>
+              <div className="sm:col-span-2">
                 <label className="text-slate-400 block mb-1">Nearby Landmark (Optional)</label>
                 <input
                   type="text"
                   value={shippingInfo.landmark}
+                  placeholder="e.g. Near Temple / School / Landmark"
                   onChange={(e) => setShippingInfo({ ...shippingInfo, landmark: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-xl bg-navy-900 border border-white/15 text-white focus:outline-none focus:border-aqua-400 text-sm"
                 />
-              </div>
-
-              <div>
-                <label className="text-slate-400 block mb-1">Preferred Delivery Time Slot</label>
-                <select
-                  value={shippingInfo.deliverySlot}
-                  onChange={(e) => setShippingInfo({ ...shippingInfo, deliverySlot: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-xl bg-navy-900 border border-white/15 text-white focus:outline-none focus:border-aqua-400 text-sm"
-                >
-                  <option value="Immediate (Within 30-45 minutes)">Immediate (Within 30-45 minutes)</option>
-                  <option value="Morning Slot (7:00 AM - 10:00 AM)">Morning Slot (7:00 AM - 10:00 AM)</option>
-                  <option value="Afternoon Slot (12:00 PM - 3:00 PM)">Afternoon Slot (12:00 PM - 3:00 PM)</option>
-                  <option value="Evening Slot (5:00 PM - 8:00 PM)">Evening Slot (5:00 PM - 8:00 PM)</option>
-                </select>
               </div>
             </div>
           </div>
@@ -182,41 +164,20 @@ export const CheckoutModal = () => {
           <div className="space-y-3 pt-2">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Lock className="w-4 h-4 text-aqua-400" />
-              <span>2. Select Payment Option (Pay Upon Arrival)</span>
+              <span>2. Payment Option (Pay Upon Arrival)</span>
             </h3>
 
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('cod')}
-                className={`p-3.5 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
-                  paymentMethod === 'cod'
-                    ? 'border-aqua-400 bg-aqua-500/10 ring-1 ring-aqua-400'
-                    : 'border-white/10 bg-navy-900 hover:border-white/20'
-                }`}
-              >
+            <div className="p-3.5 rounded-xl border border-aqua-400 bg-aqua-500/10 ring-1 ring-aqua-400 flex items-center justify-between">
+              <div className="flex items-center gap-3">
                 <Banknote className="w-6 h-6 text-emerald-400" />
                 <div>
                   <span className="text-xs font-bold text-white block">Cash on Delivery (COD)</span>
-                  <span className="text-[10px] text-slate-400">Pay cash upon bottle delivery</span>
+                  <span className="text-[10px] text-slate-400">Pay cash upon bottle delivery at your doorstep</span>
                 </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('upi')}
-                className={`p-3.5 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
-                  paymentMethod === 'upi'
-                    ? 'border-aqua-400 bg-aqua-500/10 ring-1 ring-aqua-400'
-                    : 'border-white/10 bg-navy-900 hover:border-white/20'
-                }`}
-              >
-                <Smartphone className="w-6 h-6 text-aqua-400" />
-                <div>
-                  <span className="text-xs font-bold text-white block">Doorstep UPI / QR</span>
-                  <span className="text-[10px] text-slate-400">GPay, PhonePe, Paytm QR</span>
-                </div>
-              </button>
+              </div>
+              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2.5 py-1 rounded-full border border-emerald-500/30">
+                Selected
+              </span>
             </div>
           </div>
 

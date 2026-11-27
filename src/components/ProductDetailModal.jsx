@@ -33,7 +33,7 @@ export const ProductDetailModal = () => {
 
   const handleWhatsAppOrder = () => {
     const text = `Hello AYUS AQWA!\nI would like to order:\n• Product: ${selectedProduct.name}\n• Variant / Size: ${selectedPlan}\n• Quantity: ${quantity}\n• Estimated Total: ₹${(selectedProduct.price * quantity).toLocaleString('en-IN')}\n\nPlease share delivery schedule and confirm my order. My Delivery Address: `;
-    const url = `https://wa.me/919876543210?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/917974785754?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };
 

@@ -17,7 +17,7 @@ export const OrderSuccessModal = () => {
 
   const handleSendWhatsAppConfirmation = () => {
     const text = `Hello AYUS AQWA!\nI have placed water order #${orderSuccessData.orderId}.\n• Total Payable: ₹${orderSuccessData.totalAmount.toLocaleString('en-IN')}\n• Delivery Address: ${orderSuccessData.shippingInfo.address}, ${orderSuccessData.shippingInfo.city}\n• Contact Number: ${orderSuccessData.shippingInfo.phone}\n\nPlease share dispatch tracking updates once rider leaves plant.`;
-    window.open(`https://wa.me/919876543210?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/917974785754?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   const handlePrint = () => {

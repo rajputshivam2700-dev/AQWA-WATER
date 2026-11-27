@@ -46,7 +46,7 @@ export const EventBookingSection = () => {
       phone: phone || '',
       venue: venue || 'Banquet Hall / Venue'
     };
-    const url = getEventWhatsAppLink(eventData, '919876543210');
+    const url = getEventWhatsAppLink(eventData, '917974785754');
     window.open(url, '_blank');
   };
 
@@ -274,7 +274,7 @@ export const EventBookingSection = () => {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. 9876543210"
+                    placeholder="e.g. 7974785754"
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-bisleri-500 focus:bg-white transition-all"
                   />
                 </div>

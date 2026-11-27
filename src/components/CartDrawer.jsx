@@ -269,7 +269,7 @@ export const CartDrawer = () => {
                 </button>
 
                 <a
-                  href={getWhatsAppOrderLink('919876543210')}
+                  href={getWhatsAppOrderLink('917974785754')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2"
@@ -281,7 +281,7 @@ export const CartDrawer = () => {
 
               <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-aqua-400" />
-                <span>100% Sealed Purity Guarantee · Pay on Delivery (Cash or UPI)</span>
+                <span>100% Sealed Purity Guarantee · Cash on Delivery</span>
               </div>
 
             </div>
