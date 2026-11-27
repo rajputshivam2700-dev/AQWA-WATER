@@ -11,9 +11,30 @@ import {
 import { useCart } from '../context/CartContext';
 
 export const Hero = ({ onShopClick }) => {
-  const { allProducts, addToCart, buyNow, setIsCheckoutOpen } = useCart();
+  const { allProducts, addToCart, buyNow, setIsCheckoutOpen, cart } = useCart();
   const bottle10 = allProducts[0];
   const bottle20 = allProducts[1];
+
+  const handleShopNow = () => {
+    const el = document.getElementById('products') || document.getElementById('shop');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (onShopClick) {
+      onShopClick();
+    } else {
+      window.location.hash = '#products';
+    }
+  };
+
+  const handleOrderNow = () => {
+    if (cart && cart.length > 0) {
+      setIsCheckoutOpen(true);
+    } else {
+      // If cart is empty, add 1 bottle of the standard ₹10 bottle and open checkout immediately
+      addToCart(bottle10, 1);
+      setIsCheckoutOpen(true);
+    }
+  };
 
   return (
     <section id="hero" className="relative bg-gradient-to-b from-ocean-50 via-white to-ocean-50/50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
@@ -72,11 +93,7 @@ export const Hero = ({ onShopClick }) => {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
               <button
                 type="button"
-                onClick={() => {
-                  const el = document.getElementById('products') || document.getElementById('shop');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  else if (onShopClick) onShopClick();
-                }}
+                onClick={handleShopNow}
                 className="w-full sm:w-auto px-8 py-4 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-ocean-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer group"
               >
                 <span>Shop Now</span>
@@ -85,10 +102,7 @@ export const Hero = ({ onShopClick }) => {
 
               <button
                 type="button"
-                onClick={() => {
-                  const el = document.getElementById('products') || document.getElementById('shop');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={handleOrderNow}
                 className="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-ocean-50 text-ocean-800 border-2 border-ocean-600 font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4 text-ocean-600" />

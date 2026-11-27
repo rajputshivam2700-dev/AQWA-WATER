@@ -11,7 +11,19 @@ import { useCart } from '../context/CartContext';
 
 export const Navbar = ({ onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { totalItems, setIsCartOpen, setIsCheckoutOpen, businessInfo } = useCart();
+  const { totalItems, setIsCartOpen, setIsCheckoutOpen, businessInfo, cart, addToCart, allProducts } = useCart();
+
+  const handleOrderNow = () => {
+    setMobileMenuOpen(false);
+    if (cart && cart.length > 0) {
+      setIsCheckoutOpen(true);
+    } else if (allProducts && allProducts.length > 0) {
+      addToCart(allProducts[0], 1);
+      setIsCheckoutOpen(true);
+    } else {
+      handleLinkClick('products');
+    }
+  };
 
   const handleLinkClick = (id) => {
     setMobileMenuOpen(false);
@@ -90,7 +102,7 @@ export const Navbar = ({ onNavigate }) => {
           
           {/* Order Now CTA Button */}
           <button
-            onClick={() => handleLinkClick('products')}
+            onClick={handleOrderNow}
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-ocean-600/20 cursor-pointer"
           >
             <span>Order Now</span>
