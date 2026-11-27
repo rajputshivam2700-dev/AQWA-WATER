@@ -11,7 +11,6 @@ import { AboutBrand } from './components/AboutBrand';
 import { BestSellers } from './components/BestSellers';
 import { ReviewsSection } from './components/ReviewsSection';
 import { Newsletter } from './components/Newsletter';
-import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
@@ -74,10 +73,7 @@ function MainContent() {
         {/* 12. VIP Newsletter & Offers */}
         <Newsletter />
 
-        {/* 13. FAQs (500ml to 20L+ sizes, Wedding bulk orders, Cold retention, Quality) */}
-        <FAQSection />
-
-        {/* 14. Contact & 1-Click WhatsApp Direct Ordering */}
+        {/* 13. Contact & 1-Click WhatsApp Direct Ordering */}
         <ContactSection />
       </main>
 
