@@ -39,13 +39,13 @@ function MainContent() {
       <main className="flex-1">
         {/* 2. Hero Section (Bisleri Rounded White Container with 10-Step Quality Process & 90 Tests) */}
         <Hero 
-          onShopClick={() => scrollToSection('shop')}
+          onShopClick={() => scrollToSection('products')}
           onEventClick={() => scrollToSection('event-booking')}
         />
 
         {/* 3. Three Pillars (Bisleri Screenshot 4: India's Most Trusted Name, Purity Beyond Bottle, One App) */}
         <ThreePillars 
-          onShopClick={() => scrollToSection('shop')}
+          onShopClick={() => scrollToSection('products')}
           onEventClick={() => scrollToSection('event-booking')}
         />
 

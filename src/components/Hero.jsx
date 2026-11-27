@@ -71,7 +71,12 @@ export const Hero = ({ onShopClick }) => {
             {/* Action Buttons: Shop Now & Order Now */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
               <button
-                onClick={onShopClick}
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('products') || document.getElementById('shop');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  else if (onShopClick) onShopClick();
+                }}
                 className="w-full sm:w-auto px-8 py-4 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-ocean-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer group"
               >
                 <span>Shop Now</span>
@@ -79,7 +84,11 @@ export const Hero = ({ onShopClick }) => {
               </button>
 
               <button
-                onClick={() => setIsCheckoutOpen(true)}
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('products') || document.getElementById('shop');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-ocean-50 text-ocean-800 border-2 border-ocean-600 font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4 text-ocean-600" />
