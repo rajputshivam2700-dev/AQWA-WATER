@@ -80,7 +80,7 @@ export const OrderSuccessModal = () => {
             <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Ordered Items:</span>
             {orderSuccessData.items.map((item, idx) => (
               <div key={idx} className="flex justify-between text-slate-300 text-xs">
-                <span>{item.quantity}x {item.name} ({item.capacity})</span>
+                <span>{item.quantity}x {item.name} ({item.capacity || item.size || `₹${item.price}`})</span>
                 <span className="text-white font-semibold">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
               </div>
             ))}

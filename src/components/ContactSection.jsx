@@ -37,25 +37,25 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-50/60 border-t border-ocean-100">
+    <section id="contact" className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-50/60 border-t border-ocean-100">
       
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-100/80 border border-ocean-200 text-ocean-800 text-xs font-bold tracking-wider uppercase">
+      <div className="text-center max-w-3xl mx-auto space-y-2 mb-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ocean-100/80 border border-ocean-200 text-ocean-800 text-xs font-bold tracking-wider uppercase">
           <Phone className="w-3.5 h-3.5 text-ocean-600" />
           <span>Get in Touch</span>
         </div>
         
-        <h2 className="text-3xl sm:text-5xl font-black text-navy-900 font-serif tracking-tight">
+        <h2 className="text-2xl sm:text-4xl font-black text-navy-900 font-serif tracking-tight">
           CONTACT <span className="text-transparent bg-clip-text bg-gradient-to-r from-ocean-600 to-aqua-500">AYUS AQWA BOTTLE</span>
         </h2>
         
-        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
           Have an inquiry, bulk event order requirement, or want fast delivery to your location? Contact our team directly via phone, WhatsApp or visit our location.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left Column: Direct Contact Info & WhatsApp CTA */}
         <div className="lg:col-span-5 space-y-6">
@@ -235,7 +235,7 @@ export const ContactSection = () => {
             </div>
 
             {/* Interactive Map Frame */}
-            <div className="w-full h-48 rounded-2xl overflow-hidden border border-slate-200 relative bg-slate-100">
+            <div className="w-full h-36 rounded-2xl overflow-hidden border border-slate-200 relative bg-slate-100">
               <iframe
                 title="AYUS AQWA BOTTLE Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115132.86111162464!2d77.10249019999999!3d28.7040592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x37205b715389640!2sDelhi!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"

@@ -114,6 +114,7 @@ export const CartProvider = ({ children }) => {
       }
     });
 
+    setIsCartOpen(false);
     setIsCheckoutOpen(true);
   };
 
@@ -143,6 +144,11 @@ export const CartProvider = ({ children }) => {
   // Cart calculations - strictly calculates total price based on quantities
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const shippingFee = 0;
+  const freeShippingThreshold = 0;
+  const amountToFreeShipping = 0;
+  const freeShippingProgress = 100;
+  const totalSavings = 0;
 
   // WhatsApp order message generator
   const getWhatsAppOrderLink = (customerInfo = {}) => {
@@ -189,6 +195,11 @@ export const CartProvider = ({ children }) => {
         clearCart,
         totalItems,
         subtotal,
+        shippingFee,
+        freeShippingThreshold,
+        amountToFreeShipping,
+        freeShippingProgress,
+        totalSavings,
         isCartOpen,
         setIsCartOpen,
         isCheckoutOpen,

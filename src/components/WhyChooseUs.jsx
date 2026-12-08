@@ -44,48 +44,48 @@ export const WhyChooseUs = () => {
   ];
 
   return (
-    <section id="why-us" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-ocean-100">
+    <section id="why-us" className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white border-t border-ocean-100">
       
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-50 border border-ocean-200 text-ocean-800 text-xs font-bold tracking-wider uppercase">
+      <div className="text-center max-w-3xl mx-auto space-y-2 mb-6">
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-ocean-50 border border-ocean-200 text-ocean-800 text-xs font-bold tracking-wider uppercase">
           <Sparkles className="w-3.5 h-3.5 text-ocean-600" />
           <span>Why People Trust Us</span>
         </div>
         
-        <h2 className="text-3xl sm:text-5xl font-black text-navy-900 font-serif tracking-tight">
+        <h2 className="text-2xl sm:text-4xl font-black text-navy-900 font-serif tracking-tight">
           WHY CHOOSE <span className="text-transparent bg-clip-text bg-gradient-to-r from-ocean-600 to-aqua-500">AYUS AQWA BOTTLE</span>
         </h2>
         
-        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
           From a single refreshing bottle for your daily commute to bulk orders for your gatherings, we ensure purity, affordability and convenience.
         </p>
       </div>
 
       {/* 6 Premium Feature Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {features.map((feat, idx) => {
           const Icon = feat.icon;
           return (
             <div
               key={idx}
-              className="bg-gradient-to-b from-white to-ocean-50/50 rounded-3xl p-7 border border-ocean-100 hover:border-ocean-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-gradient-to-b from-white to-ocean-50/50 rounded-2xl p-5 border border-ocean-100 hover:border-ocean-300 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
             >
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-white text-ocean-600 border border-ocean-200 shadow-sm flex items-center justify-center group-hover:bg-ocean-600 group-hover:text-white transition-all duration-300">
-                  <Icon className="w-6 h-6" />
+              <div className="space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-white text-ocean-600 border border-ocean-200 shadow-sm flex items-center justify-center group-hover:bg-ocean-600 group-hover:text-white transition-all duration-300">
+                  <Icon className="w-5 h-5" />
                 </div>
                 
-                <h3 className="text-xl font-bold text-navy-900 font-serif group-hover:text-ocean-600 transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-navy-900 font-serif group-hover:text-ocean-600 transition-colors">
                   {feat.title}
                 </h3>
                 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                <p className="text-xs text-slate-600 leading-relaxed font-normal">
                   {feat.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-ocean-100/60 mt-4 flex items-center gap-1.5 text-[11px] font-bold text-ocean-700">
+              <div className="pt-3 border-t border-ocean-100/60 mt-3 flex items-center gap-1.5 text-[11px] font-bold text-ocean-700">
                 <span>AYUS AQWA Standard</span>
               </div>
             </div>

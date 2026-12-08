@@ -11,15 +11,15 @@ import { useCart } from '../context/CartContext';
 
 export const Navbar = ({ onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { totalItems, setIsCartOpen, setIsCheckoutOpen, businessInfo, cart, addToCart, allProducts } = useCart();
+  const { totalItems, setIsCartOpen, setIsCheckoutOpen, businessInfo, cart, buyNow, allProducts } = useCart();
 
   const handleOrderNow = () => {
     setMobileMenuOpen(false);
+    setIsCartOpen(false);
     if (cart && cart.length > 0) {
       setIsCheckoutOpen(true);
     } else if (allProducts && allProducts.length > 0) {
-      addToCart(allProducts[0], 1);
-      setIsCheckoutOpen(true);
+      buyNow(allProducts[0], 1);
     } else {
       handleLinkClick('products');
     }
@@ -172,14 +172,11 @@ export const Navbar = ({ onNavigate }) => {
 
           <div className="pt-3 border-t border-slate-100 space-y-2">
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsCheckoutOpen(true);
-              }}
-              className="w-full py-3 rounded-full bg-ocean-600 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md"
+              onClick={handleOrderNow}
+              className="w-full py-3 rounded-full bg-ocean-600 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>Checkout Cart ({totalItems} items)</span>
+              <span>Order Now ({totalItems} items)</span>
             </button>
           </div>
         </div>

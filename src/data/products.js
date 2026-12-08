@@ -1,6 +1,9 @@
 // AYUS AQWA BOTTLE - Official Products Catalog
 // Packaged Drinking Water Bottles: ₹10 and ₹20. No minimum order quantity!
 
+import bottle10Img from '../assets/images/bottle-10.jpg';
+import bottle20Img from '../assets/images/bottle-20.jpg';
+
 export const PRODUCTS = [
   {
     id: 'ayus-aqwa-bottle-10',
@@ -8,10 +11,10 @@ export const PRODUCTS = [
     price: 10,
     size: 'Standard Bottle',
     tagline: 'Pure, refreshing and hygienic packaged drinking water bottle',
-    primaryImage: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80',
+    primaryImage: bottle10Img,
     gallery: [
-      'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=800&q=80'
+      bottle10Img,
+      'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: '100% clean, pure and fresh packaged drinking water for daily hydration.',
     badge: 'Popular · ₹10',
@@ -28,10 +31,10 @@ export const PRODUCTS = [
     price: 20,
     size: 'Large Bottle',
     tagline: 'Extra refreshing hydration in a large packaged drinking water bottle',
-    primaryImage: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=800&q=80',
+    primaryImage: bottle20Img,
     gallery: [
-      'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80'
+      bottle20Img,
+      'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80'
     ],
     shortDesc: 'Higher capacity refreshing water bottle with crisp taste and essential minerals.',
     badge: 'Best Value · ₹20',

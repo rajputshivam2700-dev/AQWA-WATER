@@ -36,11 +36,11 @@ export const OurProducts = () => {
   };
 
   return (
-    <section id="products" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
-      <div id="shop" className="-mt-20 pt-20" />
+    <section id="products" className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+      <div id="shop" className="sr-only" />
       
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
+      <div className="text-center max-w-3xl mx-auto space-y-2 mb-6">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-50 border border-ocean-200 text-ocean-800 text-xs font-bold tracking-wider uppercase">
           <Droplet className="w-3.5 h-3.5 text-ocean-600 fill-ocean-600" />
           <span>Refreshing Bottled Water</span>
@@ -56,7 +56,7 @@ export const OurProducts = () => {
       </div>
 
       {/* Two Premium Product Cards - Side-by-Side (Bottle on Left, Details on Right) */}
-      <div className="space-y-8 max-w-5xl mx-auto">
+      <div className="space-y-5 max-w-5xl mx-auto">
         {PRODUCTS.map((product) => {
           const qty = quantities[product.id] || 1;
           const calculatedTotal = product.price * qty;
@@ -67,11 +67,11 @@ export const OurProducts = () => {
               className="bg-white rounded-3xl border-2 border-ocean-100 hover:border-ocean-300 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-stretch overflow-hidden group"
             >
               {/* Left Side: Product Visual Area */}
-              <div className="sm:w-5/12 relative min-h-[240px] sm:min-h-[300px] bg-gradient-to-b from-ocean-50/70 via-white to-ocean-50/40 p-6 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-ocean-100">
+              <div className="sm:w-5/12 relative min-h-[200px] sm:min-h-[240px] bg-gradient-to-b from-ocean-50/70 via-white to-ocean-50/40 p-4 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-ocean-100">
                 <img 
                   src={product.primaryImage} 
                   alt={`${product.name} - ₹${product.price}`}
-                  className="max-h-60 sm:max-h-72 w-auto object-contain object-center group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
+                  className="max-h-52 sm:max-h-60 w-auto object-contain object-center group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
                 />
 
                 {/* Badge */}
@@ -197,7 +197,7 @@ export const OurProducts = () => {
       </div>
 
       {/* Assurance Ribbon Below Products */}
-      <div className="mt-12 max-w-3xl mx-auto p-4 rounded-2xl bg-ocean-50 border border-ocean-100 text-center text-xs text-ocean-900 font-medium flex items-center justify-center gap-2">
+      <div className="mt-6 max-w-3xl mx-auto p-3 rounded-2xl bg-ocean-50 border border-ocean-100 text-center text-xs text-ocean-900 font-medium flex items-center justify-center gap-2">
         <ShieldCheck className="w-5 h-5 text-ocean-600 flex-shrink-0" />
         <span>Customers can order both <strong>₹10</strong> and <strong>₹20</strong> bottles together in the same cart with flexible quantities!</span>
       </div>

@@ -11,14 +11,16 @@ import {
 import { useCart } from '../context/CartContext';
 
 export const Hero = ({ onShopClick }) => {
-  const { allProducts, addToCart, buyNow, setIsCheckoutOpen, cart } = useCart();
+  const { allProducts, buyNow, setIsCheckoutOpen, setIsCartOpen, cart } = useCart();
   const bottle10 = allProducts[0];
   const bottle20 = allProducts[1];
 
   const handleShopNow = () => {
     const el = document.getElementById('products') || document.getElementById('shop');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const headerOffset = 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     } else if (onShopClick) {
       onShopClick();
     } else {
@@ -27,17 +29,16 @@ export const Hero = ({ onShopClick }) => {
   };
 
   const handleOrderNow = () => {
+    setIsCartOpen(false);
     if (cart && cart.length > 0) {
       setIsCheckoutOpen(true);
     } else {
-      // If cart is empty, add 1 bottle of the standard ₹10 bottle and open checkout immediately
-      addToCart(bottle10, 1);
-      setIsCheckoutOpen(true);
+      buyNow(bottle10, 1);
     }
   };
 
   return (
-    <section id="hero" className="relative bg-gradient-to-b from-ocean-50 via-white to-ocean-50/50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section id="hero" className="relative bg-gradient-to-b from-ocean-50 via-white to-ocean-50/50 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
       
       {/* Decorative Water Ripple Circles in Background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-ocean-200/30 via-aqua-100/20 to-transparent rounded-full blur-3xl pointer-events-none" />
@@ -90,7 +91,7 @@ export const Hero = ({ onShopClick }) => {
             </div>
 
             {/* Action Buttons: Shop Now & Order Now */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <div className="relative z-20 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <button
                 type="button"
                 onClick={handleShopNow}
